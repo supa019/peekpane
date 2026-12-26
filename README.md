@@ -260,7 +260,7 @@ Found a problem or have an idea? Open an issue. The code is plain JavaScript wit
 
 ## Tip a coffee
 
-PeekPane is free and made with love. If you are enjoying it, you can
+PeekPan is free and made with love. If you are enjoying it, you can
 [tip a coffee on Ko-fi](https://ko-fi.com/supa019). It is voluntary and unlocks nothing.
 
 ## License
