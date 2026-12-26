@@ -1,0 +1,39 @@
+/* Link list: a box over the page, or the Saved links page in a tab. */
+body { height: 100vh; display: flex; flex-direction: column; background: var(--card); }
+header, footer { padding: 12px 14px; display: grid; gap: 10px; flex: none; }
+header { border-bottom: 1px solid var(--line); }
+footer { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); }
+.line { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+#query { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: inherit; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+#filter { margin-left: auto; }
+#status { flex: 1; margin: 0; color: var(--muted); }
+#scroller { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { border-radius: 8px; padding: 2px 6px; }
+li:hover, li:focus-within, #extra button:hover, #extra button:focus-visible { background: var(--bg); }
+.first { box-shadow: inset 3px 0 0 var(--accent); background: var(--bg); }
+.item { display: flex; align-items: center; gap: 4px; }
+.open { flex: 1; min-width: 0; display: block; padding: 6px 8px; border: 0; border-radius: 8px; background: none; text-align: left;
+  color: inherit; text-decoration: none; overflow: hidden; }
+.open b, .open small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.open b { font-weight: 500; }
+li.current .open b { color: var(--accent); }
+.tag { flex: none; font-size: 12px; color: var(--muted); padding: 0 4px; }
+.tag.bad { color: light-dark(#b42318, #ff8f85); font-weight: 600; }
+.icon { border: 0; background: none; padding: 4px 8px; color: var(--muted); }
+.icon[aria-pressed="true"] { color: light-dark(#b45309, #fbbf24); }
+.note { display: block; width: calc(100% - 16px); margin: 0 8px 6px; font: inherit; font-size: 13px; color: inherit;
+  background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; resize: vertical; }
+#extra button { display: block; width: 100%; border: 0; background: none; text-align: left; padding: 9px 14px;
+  overflow: hidden; text-overflow: ellipsis; color: var(--accent); }
+#empty { text-align: center; color: var(--muted); padding: 40px 20px; }
+
+/* In a tab */
+.tab { background: var(--bg); }
+.tab :is(header, footer, #scroller) { width: 100%; max-width: 860px; margin: 0 auto; }
+.tab h1 { font-size: 21px; padding-top: 14px; }
+.tab h1 img { width: 28px; height: 28px; }
+.tab #query { background: var(--card); }
+.tab :is(li:hover, li:focus-within, .first) { background: var(--card); }
+@media (max-width: 480px) { footer { flex-wrap: wrap; } #status { flex-basis: 100%; } }

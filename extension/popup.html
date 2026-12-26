@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PeekPane</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body class="popup">
+<h1><img src="icons/32.png" alt="">PeekPane <span id="status" role="status"></span></h1>
+<fieldset class="modes" aria-label="Mode">
+  <label><input type="radio" name="ui" value="basic" data-key="ui">Basic</label>
+  <label><input type="radio" name="ui" value="advanced" data-key="ui">Advanced</label>
+</fieldset>
+<div class="card" id="siteRow">
+  <label class="row">
+    <span>Whole site<small id="hostname"></small></span>
+    <input type="checkbox" role="switch" id="site">
+  </label>
+  <label class="row">
+    <span>This page<small id="pageName"></small></span>
+    <input type="checkbox" role="switch" id="page">
+  </label>
+</div>
+<div class="card">
+  <label class="field">Start a preview by
+    <select data-key="trigger">
+      <option value="icon">Clicking the eye icon</option>
+      <option value="hover">Hovering a link</option>
+      <option value="alt">Key + click only</option>
+    </select>
+  </label>
+  <label class="field">Offer previews for
+    <select data-key="scope">
+      <option value="external">Links to other sites</option>
+      <option value="all">All links</option>
+    </select>
+  </label>
+  <label class="field">Show previews in
+    <select data-key="mode">
+      <option value="panel">A panel on the page</option>
+      <option value="window">One reusable window (most compatible)</option>
+        <option value="split">Browser split view</option>
+    </select>
+  </label>
+</div>
+<div class="card" data-ui="advanced" hidden>
+  <label class="row">Press and hold a link <input type="checkbox" role="switch" data-key="longPress"></label>
+  <label class="row">Double-click a link <input type="checkbox" role="switch" data-key="doubleClick"></label>
+  <label class="row">Drag a link <input type="checkbox" role="switch" data-key="dragLink"></label>
+</div>
+<footer>
+  <small><span data-show="nextKey"></span> / <span data-show="prevKey"></span>: next / previous<br>Esc: close<span data-ui="advanced" hidden> &middot; <span data-show="listKey"></span>: link list</span></small>
+  <span class="links"><button class="link" id="saved" data-ui="advanced" hidden>Saved links</button>
+  <button class="link" id="more">All settings</button></span>
+</footer>
+<script src="defaults.js"></script>
+<script src="settings.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

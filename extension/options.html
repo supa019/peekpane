@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>PeekPane settings</title>
+<link rel="icon" href="icons/48.png">
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<main class="page">
+<header>
+  <h1><img src="icons/128.png" alt="">PeekPane settings</h1>
+  <fieldset class="modes" aria-label="Mode">
+    <label><input type="radio" name="ui" value="basic" data-key="ui">Basic</label>
+    <label><input type="radio" name="ui" value="advanced" data-key="ui">Advanced</label>
+  </fieldset>
+</header>
+
+<section>
+  <h2>Where PeekPane is on</h2>
+  <small>It stays off until you turn it on. A page choice wins over its site, and a site over "every website".</small>
+  <div class="card"><label class="row"><span>Every website</span>
+    <input type="checkbox" role="switch" data-key="everywhere"></label></div>
+  <div class="card" id="sites"></div>
+</section>
+
+<section>
+  <h2>Previews</h2>
+  <div class="card">
+    <label class="row"><span>Start a preview by</span>
+      <select data-key="trigger">
+        <option value="icon">Clicking the eye icon</option>
+        <option value="hover">Hovering a link</option>
+        <option value="alt">Key + click only</option>
+      </select></label>
+    <label class="row"><span>Offer previews for</span>
+      <select data-key="scope">
+        <option value="external">Links to other sites</option>
+        <option value="all">All links</option>
+      </select></label>
+    <label class="row"><span>Show previews in<small>The window works with sites that fail in the panel.</small></span>
+      <select data-key="mode">
+        <option value="panel">A panel on the page</option>
+        <option value="window">One reusable window</option>
+        <option value="split">Browser split view</option>
+      </select></label>
+  </div>
+</section>
+
+<section data-ui="basic" hidden>
+  <div class="card row">
+    <span>Want more control?<small>Advanced adds more ways to open links, window layouts, viewing tools and custom shortcuts. Basic mode never loads that code.</small></span>
+    <button id="goAdvanced">Turn on Advanced</button>
+  </div>
+</section>
+
+<section data-ui="advanced" hidden>
+  <h2>More ways to open a link</h2>
+  <small>Use as many as you like. They work alongside the choice above.</small>
+  <div class="card">
+    <label class="row"><span>Hover while holding a key</span>
+      <select data-key="hoverKey">
+        <option value="off">Off</option>
+        <option value="Alt">Alt</option>
+        <option value="Control">Ctrl</option>
+        <option value="Shift">Shift</option>
+        <option value="Meta">Cmd / Windows</option>
+        <option value="Space">Press Space over a link</option>
+      </select></label>
+    <label class="row"><span>Click while holding a key<small>Ctrl, Shift or Cmd replaces what the browser normally does with that click.</small></span>
+      <select data-key="clickKey">
+        <option value="alt">Alt</option>
+        <option value="ctrl">Ctrl</option>
+        <option value="shift">Shift</option>
+        <option value="meta">Cmd / Windows</option>
+      </select></label>
+    <label class="row"><span>Press and hold<small>Hold the mouse button on a link for half a second.</small></span>
+      <input type="checkbox" role="switch" data-key="longPress"></label>
+    <label class="row"><span>Double-click<small>Ordinary link clicks wait a quarter of a second to check for a second click.</small></span>
+      <input type="checkbox" role="switch" data-key="doubleClick"></label>
+    <label class="row"><span>Drag and drop<small>Drag a link a short way and drop it on the page.</small></span>
+      <input type="checkbox" role="switch" data-key="dragLink"></label>
+    <label class="row"><span>Right-click menu</span>
+      <input type="checkbox" role="switch" data-key="contextMenu"></label>
+  </div>
+</section>
+
+<section data-ui="advanced" hidden>
+  <h2>Layout</h2>
+  <div class="card">
+    <label class="row"><span>Panel position<small>A floating window can be moved and resized freely.</small></span>
+      <select data-key="layout">
+        <option value="right">Right side</option>
+        <option value="left">Left side</option>
+        <option value="float">Floating window</option>
+      </select></label>
+    <label class="row"><span>Page behind the preview</span>
+      <select data-key="backdrop">
+        <option value="none">Leave as is</option>
+        <option value="dim">Dim</option>
+        <option value="blur">Blur</option>
+      </select></label>
+    <label class="row"><span>Theme</span>
+      <select data-key="theme">
+        <option value="auto">Match the browser</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select></label>
+    <label class="row"><span>Remember panel size for each site<small>Otherwise one size is used everywhere.</small></span>
+      <input type="checkbox" role="switch" data-key="perSite"></label>
+    <label class="row"><span>Remember where the preview window was<small>Works across monitors.</small></span>
+      <input type="checkbox" role="switch" data-key="rememberWindow"></label>
+  </div>
+</section>
+
+<section data-ui="advanced" hidden>
+  <h2>Link lists</h2>
+  <small>Search, filter, check and export the links on a page, and keep the ones you like.</small>
+  <div class="card">
+    <div class="row"><span>Saved links<small>Everything you starred or added a note to.</small></span>
+      <button id="openSaved">Open saved links</button></div>
+    <label class="row"><span>Mark links you have viewed<small>Kept only on this device. Nothing is recorded in Incognito.</small></span>
+      <input type="checkbox" role="switch" data-key="markViewed"></label>
+    <div class="row"><span>Viewed marks<small id="viewedCount" role="status"></small></span>
+      <button id="clearViewed">Clear viewed marks</button></div>
+    <label class="row"><span>Auto-advance after<small>Start it from the Tools menu in a preview.</small></span>
+      <select data-key="autoSeconds">
+        <option value="5">5 seconds</option>
+        <option value="10">10 seconds</option>
+        <option value="20">20 seconds</option>
+        <option value="30">30 seconds</option>
+        <option value="60">1 minute</option>
+      </select></label>
+    <label class="row"><span>Load the next link early<small>Next opens faster, but a second site stays in memory and is visited even if you never open it.</small></span>
+      <input type="checkbox" role="switch" data-key="preload"></label>
+    <label class="row"><span>Search with<small>Used when you search from the link list or the right-click menu.</small></span>
+      <select data-key="searchEngine">
+        <option value="duckduckgo">DuckDuckGo</option>
+        <option value="google">Google</option>
+        <option value="bing">Bing</option>
+      </select></label>
+  </div>
+</section>
+
+<section data-ui="advanced" hidden>
+  <h2>Behavior</h2>
+  <div class="card">
+    <label class="row"><span>Hover delay<small>Used when previews start by hovering a link.</small></span>
+      <span><input type="range" min="100" max="2000" step="100" data-key="hoverDelay"> <output id="delayValue"></output></span></label>
+    <label class="row"><span>Use the window when a site fails in the panel<small>Opens it in the reusable window automatically.</small></span>
+      <input type="checkbox" role="switch" data-key="autoWindow"></label>
+    <label class="row"><span>Remove tracking tags from links<small>Such as utm_source and fbclid.</small></span>
+      <input type="checkbox" role="switch" data-key="stripTracking"></label>
+    <label class="row"><span>Click outside the panel to close it</span>
+      <input type="checkbox" role="switch" data-key="clickOutside"></label>
+  </div>
+</section>
+
+<section data-ui="advanced" hidden>
+  <h2>Keyboard shortcuts</h2>
+  <small>Select a shortcut, then press the new keys. Esc always closes a preview.</small>
+  <div class="card">
+    <div class="row"><span id="nextLabel">Next link</span>
+      <button class="key" data-key="nextKey" aria-describedby="nextLabel"></button></div>
+    <div class="row"><span id="prevLabel">Previous link</span>
+      <button class="key" data-key="prevKey" aria-describedby="prevLabel"></button></div>
+    <div class="row"><span id="listLabel">Link list and search</span>
+      <button class="key" data-key="listKey" aria-describedby="listLabel"></button></div>
+  </div>
+  <small id="keyMessage" role="status"></small>
+</section>
+
+<div><button id="reset">Restore default settings</button></div>
+
+<footer class="card tip">
+  <p><b>Made with love <span aria-hidden="true">❤️</span></b><small>If you are enjoying PeekPane, tip a coffee to appreciate my work.</small></p>
+  <a href="https://ko-fi.com/supa019" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Tip a coffee</a>
+</footer>
+</main>
+<script src="defaults.js"></script>
+<script src="settings.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

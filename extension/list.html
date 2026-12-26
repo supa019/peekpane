@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>PeekPane links</title>
+<link rel="icon" href="icons/48.png">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="list.css">
+</head>
+<body hidden>
+<header>
+  <h1 id="title" hidden><img src="icons/128.png" alt="">Saved links</h1>
+  <div class="line">
+    <input type="search" id="query" aria-label="Search links" autocomplete="off" spellcheck="false">
+    <button id="close" aria-label="Close" title="Close (Esc)">&#10005;</button>
+  </div>
+  <div class="line">
+    <fieldset class="modes" id="tabs" aria-label="Links to show">
+      <label><input type="radio" name="tab" value="page">This page <span id="pageCount"></span></label>
+      <label><input type="radio" name="tab" value="saved">Saved <span id="savedCount"></span></label>
+    </fieldset>
+    <select id="filter" aria-label="Filter">
+      <option value="all">All links</option>
+      <option value="new">Not viewed</option>
+      <option value="seen">Viewed</option>
+      <option value="star">Starred</option>
+      <option value="note">With a note</option>
+      <option value="broken">Not working</option>
+    </select>
+  </div>
+</header>
+<main id="scroller">
+  <div id="extra"></div>
+  <ul id="list"></ul>
+  <p id="empty" hidden></p>
+</main>
+<footer>
+  <span id="status" role="status"></span>
+  <button id="check" title="Contacts each listed site once to see whether it answers">Check links</button>
+  <button id="csv">Export CSV</button>
+  <button id="markdown">Export Markdown</button>
+</footer>
+<script src="defaults.js"></script>
+<script src="links.js"></script>
+<script src="list.js"></script>
+</body>
+</html>

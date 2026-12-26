@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PeekPane</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<header>
+  <button id="prev" title="Previous link (Alt+Up)" aria-label="Previous link">&#8593;</button>
+  <button id="next" title="Next link (Alt+Down)" aria-label="Next link">&#8595;</button>
+  <span id="nav" hidden>
+    <button id="back" title="Back in this site" aria-label="Back">&#8592;</button>
+    <button id="forward" title="Forward in this site" aria-label="Forward">&#8594;</button>
+  </span>
+  <span id="count"></span>
+  <button id="auto" title="Stop auto-advance" hidden></button>
+  <span id="url"></span>
+  <select id="view" title="Layout" aria-label="Layout">
+    <option value="desktop">Desktop</option>
+    <option value="fit">Fit panel</option>
+    <option value="mobile">Mobile</option>
+  </select>
+  <button id="reload" title="Reload" aria-label="Reload">&#8635;</button>
+  <button id="window" title="Open in the reusable preview window">Window</button>
+  <a id="tab" target="_blank" rel="noopener noreferrer" title="Open in a new tab">Tab</a>
+  <button id="star" title="Star this link" aria-label="Star this link" aria-pressed="false" hidden>&#9734;</button>
+  <button id="pin" title="Pin: keep this preview and open the next one beside it" aria-pressed="false" hidden>Pin</button>
+  <button id="more" popovertarget="menu" hidden>Tools</button>
+  <button id="close" title="Close (Esc)" aria-label="Close">&#10005;</button>
+</header>
+<div id="menu" popover>
+  <button data-tool="list">Link list and search</button>
+  <button data-tool="note" aria-pressed="false">Note</button>
+  <button data-tool="auto" aria-pressed="false">Auto-advance</button>
+  <hr>
+  <button data-tool="copy">Copy link</button>
+  <button data-tool="reader" aria-pressed="false">Reader mode</button>
+  <button data-tool="video" aria-pressed="false">Video focus</button>
+  <button data-tool="screenshot">Save screenshot</button>
+  <button data-tool="sync" aria-pressed="false">Sync scrolling</button>
+  <button data-tool="translate" aria-pressed="false">Translate<small>Sends the address to Google</small></button>
+</div>
+<form id="noteBox" popover>
+  <label for="noteText">Note for this link</label>
+  <textarea id="noteText" rows="4" maxlength="1000"></textarea>
+  <button>Save note</button>
+</form>
+<div id="toast" role="status" hidden></div>
+<div id="bar"></div>
+<main id="stage"><div id="trap"><div id="holder"></div></div></main>
+<div id="notice" hidden>
+  <p><b>This site isn't loading in the panel.</b></p>
+  <p>It may be slow, offline, or refuse to run inside another page.</p>
+  <button id="fallback">Open in preview window</button>
+</div>
+<script src="defaults.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
