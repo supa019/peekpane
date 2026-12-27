@@ -104,21 +104,21 @@ Switch to **Advanced** in the toolbar popup for more. Its code loads only while 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/images/side-by-side.png" width="100%" alt="Two portfolio websites open side by side next to the list"><br>
+      <img src="docs/images/side-by-side.png" width="100%" alt="PeekPane link previews of two websites side by side next to a list of links"><br>
       <sub><b>Compare:</b> pin one site and open the next beside it.</sub>
     </td>
     <td width="50%" valign="top">
-      <img src="docs/images/link-list.png" width="100%" alt="Link list with search, viewed marks, stars and a note"><br>
+      <img src="docs/images/link-list.png" width="100%" alt="PeekPane link list with search, viewed marks, stars and a note"><br>
       <sub><b>Link list:</b> search, filter, star and add notes.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/images/floating.png" width="100%" alt="A preview in a dark floating window over the dimmed page"><br>
+      <img src="docs/images/floating.png" width="100%" alt="Website preview in a dark floating window over the dimmed page"><br>
       <sub><b>Floating window:</b> move and resize it, in light or dark.</sub>
     </td>
     <td width="50%" valign="top">
-      <img src="docs/images/settings.png" width="100%" alt="Settings page with the ways to open a link"><br>
+      <img src="docs/images/settings.png" width="100%" alt="PeekPane settings page with the ways to open a link preview"><br>
       <sub><b>Settings:</b> choose where it is on and how links open.</sub>
     </td>
   </tr>
