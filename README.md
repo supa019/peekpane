@@ -51,11 +51,11 @@
 | Where | Status |
 | --- | --- |
 | Chrome Web Store | 🚧 In progress |
-| From this page | Available now, see the steps below |
+| [GitHub release](https://github.com/supa019/peekpane/releases/latest) | Available now, see the steps below |
 
-1. Choose **Code > Download ZIP** on this page and unzip it.
+1. Download the PeekPane ZIP from the [latest release](https://github.com/supa019/peekpane/releases/latest) and unzip it into a folder you will keep.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the `extension` folder.
+3. Click **Load unpacked** and choose that folder.
 4. Open a website, click the PeekPane icon in the toolbar and turn on **Whole site** or **This page**.
 
 You need Chrome, Edge or another Chromium browser, version 123 or later.
