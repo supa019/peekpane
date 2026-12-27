@@ -214,6 +214,13 @@ Read the [privacy policy](PRIVACY.md) and the [security notes](SECURITY.md) for 
 ## Questions
 
 <details>
+<summary><b>How do I preview a link without opening a new tab?</b></summary>
+
+Turn PeekPane on for the site, point at a link and click the eye icon, or `Alt`+click the link. The website
+opens in a panel beside the page. Press `Esc` to close it.
+</details>
+
+<details>
 <summary><b>I installed it and nothing happens. Why?</b></summary>
 
 PeekPane is off everywhere at first. Click its toolbar icon and turn on **Whole site** or **This page**, or
