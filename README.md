@@ -20,7 +20,8 @@
 </p>
 
 <p align="center">
-  <a href="#get-peekpane"><b>Get PeekPane</b></a> ·
+  <a href="https://chromewebstore.google.com/detail/peekpane-live-link-previe/apbnhjdifjciiifpigpglgobmlhaoefg"><b>Add to Chrome</b></a> ·
+  <a href="#get-peekpane">Get PeekPane</a> ·
   <a href="#is-it-for-you">Is it for you?</a> ·
   <a href="#features">Features</a> ·
   <a href="#compared-with-other-extensions">Comparison</a> ·
@@ -50,13 +51,19 @@
 
 | Where | Status |
 | --- | --- |
-| Chrome Web Store | 🚧 In progress |
-| [GitHub release](https://github.com/supa019/peekpane/releases/latest) | Available now, see the steps below |
+| [**Chrome Web Store**](https://chromewebstore.google.com/detail/peekpane-live-link-previe/apbnhjdifjciiifpigpglgobmlhaoefg) | Available now, the easiest way |
+| [GitHub release](https://github.com/supa019/peekpane/releases/latest) | Available now, for installing by hand |
+
+After installing, open a website, click the PeekPane icon in the toolbar and turn on **Whole site** or **This page**.
+
+<details>
+<summary><b>Install by hand from the GitHub release</b></summary>
 
 1. Download the PeekPane ZIP from the [latest release](https://github.com/supa019/peekpane/releases/latest) and unzip it into a folder you will keep.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 3. Click **Load unpacked** and choose that folder.
-4. Open a website, click the PeekPane icon in the toolbar and turn on **Whole site** or **This page**.
+
+</details>
 
 You need Chrome, Edge or another Chromium browser, version 123 or later.
 
